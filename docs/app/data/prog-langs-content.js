@@ -28,7 +28,7 @@ const progLangsModule = {
   lessons: [
     {
       id: 'prog-langs-1',
-      title: 'What Is a Programming Language?',
+      title: 'Lesson 1: What Is a Programming Language?',
       content: `A programming language is a formal system of rules that lets you give instructions to a computer. Computers only understand binary — a stream of ones and zeros — but no human wants to write in binary. Programming languages bridge that gap.
 
 WHAT A PROGRAM ACTUALLY IS
@@ -143,7 +143,7 @@ print("They both have variables and functions.")`,
 
     {
       id: 'prog-langs-2',
-      title: 'Variables and Data Types',
+      title: 'Lesson 2: Variables and Data Types',
       content: `A variable is a named container that holds a value. The name lets you refer to that value throughout your program. The value can change as the program runs — that is why they are called variables.
 
 HOW TO THINK ABOUT VARIABLES
@@ -318,7 +318,7 @@ print(likes_coding)`,
 
     {
       id: 'prog-langs-3',
-      title: 'Operators — The Math and Logic of Code',
+      title: 'Lesson 3: Operators — The Math and Logic of Code',
       content: `Operators are symbols that perform operations on values. Every language has them. The symbols are almost always identical. This is one area where switching languages costs almost nothing.
 
 ARITHMETIC OPERATORS
@@ -478,7 +478,7 @@ print(a > b)      # True`,
 
     {
       id: 'prog-langs-4',
-      title: 'Control Flow — Making Decisions',
+      title: 'Lesson 4: Control Flow — Making Decisions',
       content: `Control flow is what allows a program to make decisions. Without it, every program would run the same way every time, ignoring any input or changing conditions. The if statement is the universal decision-making tool of programming.
 
 THE IF STATEMENT
@@ -693,7 +693,7 @@ else:
 
     {
       id: 'prog-langs-5',
-      title: 'Loops — Repeating Work',
+      title: 'Lesson 5: Loops — Repeating Work',
       content: `A loop is an instruction that runs the same block of code multiple times. Loops are what make computers useful: a human might check 10 emails in 10 minutes; a program can process 10 million records in seconds because loops let it repeat work at machine speed.
 
 THE FOR LOOP
@@ -887,7 +887,7 @@ A common bug:
 
     {
       id: 'prog-langs-6',
-      title: 'Functions — Reusable Code',
+      title: 'Lesson 6: Functions — Reusable Code',
       content: `A function is a named, reusable block of code that performs a specific task. Functions are the most important tool for writing clean, maintainable programs. Without them, every program would be an unreadable wall of repeated logic.
 
 WHY FUNCTIONS MATTER
@@ -1107,7 +1107,7 @@ print(result)   # 40`,
 
     {
       id: 'prog-langs-7',
-      title: 'Data Structures — Organizing Collections',
+      title: 'Lesson 7: Data Structures — Organizing Collections',
       content: `A data structure is a way of organizing multiple pieces of data so they can be stored and accessed efficiently. Every programming language provides built-in data structures. The same fundamental types appear everywhere, with slightly different names and syntax.
 
 ARRAYS AND LISTS
@@ -1312,7 +1312,7 @@ for key, value in book.items():
 
     {
       id: 'prog-langs-8',
-      title: 'Object-Oriented Programming Basics',
+      title: 'Lesson 8: Object-Oriented Programming Basics',
       content: `Object-Oriented Programming (OOP) is a paradigm that organizes code around objects — things that combine data and behavior into a single unit. OOP is the dominant paradigm in languages like Java, C++, Python, C#, and Ruby.
 
 THE CORE IDEA
@@ -1550,7 +1550,7 @@ print(rect.perimeter())  # 20`,
 
     {
       id: 'prog-langs-9',
-      title: 'Error Handling Across Languages',
+      title: 'Lesson 9: Error Handling Across Languages',
       content: `Every program will encounter unexpected situations: a file that does not exist, a network request that times out, a user who types a word where a number was expected. Error handling is the discipline of writing code that responds to these problems gracefully instead of crashing.
 
 WHAT IS AN ERROR?

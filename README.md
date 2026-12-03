@@ -62,7 +62,26 @@ CodeMaster is a desktop learning platform built with Electron. It provides struc
 
 ## Installation
 
-Download the latest installer from the [Releases](https://github.com/blindgeek1989/CodeMaster/releases) page and run `CodeMaster-Setup-x.x.x.exe`.
+### Requirements
+
+- **Windows 10 or Windows 11** (64-bit)
+- No other software required — everything is bundled in the installer
+
+### Steps
+
+1. Go to the [Releases](https://github.com/blindgeek1989/CodeMaster/releases) page on GitHub.
+2. Under the latest release, click **CodeMaster-Setup-x.x.x.exe** to download the installer.
+3. Run the downloaded file. If Windows SmartScreen shows a warning, click **More info** then **Run anyway** — the app is not yet code-signed.
+4. Follow the on-screen prompts. CodeMaster will install to your user profile by default (no administrator password required).
+5. Once installation is complete, CodeMaster launches automatically. A shortcut is added to your Start menu.
+
+### Updating
+
+CodeMaster checks for updates automatically each time it starts. When a new version is available, a dialog will appear asking if you want to download and install it. You do not need to reinstall manually.
+
+### Uninstalling
+
+Open **Settings → Apps** (Windows 11) or **Control Panel → Programs → Uninstall a program** (Windows 10), find **CodeMaster**, and click **Uninstall**.
 
 ---
 

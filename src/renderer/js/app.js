@@ -13,6 +13,7 @@ const MODULES = {
   regex:                window.regexModule,
   'prompt-engineering': window.promptEngineeringModule,
   think:                window.thinkProgrammerModule,
+  'prog-langs':         window.progLangsModule,
   html:                 window.htmlModule,
   css:                  window.cssModule,
   javascript:           window.jsModule,
@@ -29,6 +30,7 @@ const MODULES = {
 // ===== Module metadata (icon, label, optional prereqs, category) =====
 const MODULE_DEFS = [
   { id: 'think',                icon: '🧠', label: 'Think Like a Programmer', note: 'Start here',  category: 'beginner' },
+  { id: 'prog-langs',           icon: '🌐', label: 'Programming Language Fundamentals',              category: 'beginner' },
   { id: 'html',                 icon: '📄', label: 'HTML',                                          category: 'beginner' },
   { id: 'css',                  icon: '🎨', label: 'CSS',                    prereqs: ['html'],      category: 'beginner' },
   { id: 'javascript',           icon: '⚡', label: 'JavaScript',             prereqs: ['html', 'css'], category: 'intermediate' },

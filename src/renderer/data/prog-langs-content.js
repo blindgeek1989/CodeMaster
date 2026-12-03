@@ -13,6 +13,7 @@ const progLangsModule = {
     'Grasp how functions are defined and called across languages',
     'Compare arrays, lists, and dictionaries across languages',
     'Understand the basics of object-oriented programming',
+    'Handle errors and exceptions across different languages and paradigms',
   ],
   goals: [
     'Read a code snippet in an unfamiliar language and identify its key parts',
@@ -1544,6 +1545,271 @@ print(rect.perimeter())`,
 rect = Rectangle(6, 4)
 print(rect.area())       # 24
 print(rect.perimeter())  # 20`,
+      },
+    },
+
+    {
+      id: 'prog-langs-9',
+      title: 'Error Handling Across Languages',
+      content: `Every program will encounter unexpected situations: a file that does not exist, a network request that times out, a user who types a word where a number was expected. Error handling is the discipline of writing code that responds to these problems gracefully instead of crashing.
+
+WHAT IS AN ERROR?
+When a program encounters a problem it cannot handle on its own, it raises (or throws) an error. If your code does not catch that error, the program terminates immediately and prints an error message. This is called an unhandled exception.
+
+Good error handling means:
+  - Catching errors that you can recover from
+  - Giving the user a clear, helpful message
+  - Logging the problem so you can fix it later
+  - Letting truly unexpected errors propagate so they are not silently swallowed
+
+THE TRY / CATCH PATTERN
+Almost every modern language uses the same fundamental pattern: try the risky code, and catch the error if one occurs.
+
+Python (uses try / except):
+  try:
+      number = int(input("Enter a number: "))
+      result = 100 / number
+      print("Result:", result)
+  except ValueError:
+      print("That was not a valid number.")
+  except ZeroDivisionError:
+      print("Cannot divide by zero.")
+
+JavaScript (uses try / catch):
+  try {
+      const number = parseInt(prompt("Enter a number:"));
+      const result = 100 / number;
+      console.log("Result:", result);
+  } catch (error) {
+      console.log("Something went wrong:", error.message);
+  }
+
+Java:
+  try {
+      int number = Integer.parseInt(input);
+      int result = 100 / number;
+      System.out.println("Result: " + result);
+  } catch (NumberFormatException e) {
+      System.out.println("That was not a valid number.");
+  } catch (ArithmeticException e) {
+      System.out.println("Cannot divide by zero.");
+  }
+
+Go (no try/catch — uses multiple return values):
+  result, err := strconv.Atoi(input)
+  if err != nil {
+      fmt.Println("That was not a valid number:", err)
+      return
+  }
+  fmt.Println("Result:", 100 / result)
+
+Rust (no try/catch — uses Result<T, E> type):
+  let number: Result<i32, _> = input.trim().parse();
+  match number {
+      Ok(n) => println!("Result: {}", 100 / n),
+      Err(e) => println!("That was not a valid number: {}", e),
+  }
+
+Ruby:
+  begin
+      number = Integer(gets.chomp)
+      puts "Result: #{100 / number}"
+  rescue ArgumentError
+      puts "That was not a valid number."
+  rescue ZeroDivisionError
+      puts "Cannot divide by zero."
+  end
+
+THE FINALLY / ENSURE BLOCK
+Most languages provide a block that always runs whether an error occurred or not. This is used to clean up resources — closing a file, releasing a database connection, or freeing memory.
+
+Python (finally):
+  file = None
+  try:
+      file = open("data.txt", "r")
+      content = file.read()
+  except FileNotFoundError:
+      print("File not found.")
+  finally:
+      if file:
+          file.close()    # always runs — file is always closed
+
+JavaScript (finally):
+  try {
+      const data = JSON.parse(rawInput);
+      processData(data);
+  } catch (error) {
+      console.error("Invalid JSON:", error.message);
+  } finally {
+      hideLoadingSpinner();    // always runs
+  }
+
+Java (finally):
+  Connection conn = null;
+  try {
+      conn = getConnection();
+      runQuery(conn);
+  } catch (SQLException e) {
+      System.out.println("Database error: " + e.getMessage());
+  } finally {
+      if (conn != null) conn.close();    // always closes the connection
+  }
+
+Ruby (ensure):
+  begin
+      file = File.open("data.txt")
+      process(file)
+  rescue Errno::ENOENT
+      puts "File not found."
+  ensure
+      file.close if file    # always runs
+  end
+
+TWO PHILOSOPHIES: EXCEPTIONS vs ERROR VALUES
+The languages above split into two distinct camps for how errors are communicated.
+
+EXCEPTION-BASED (Python, JavaScript, Java, Ruby, C++):
+  Errors are thrown as special exception objects that interrupt normal program flow. The caller does not need to check for errors after every call — they set up a catch block at whatever level makes sense.
+
+  Advantage: clean "happy path" code — you only think about errors in one place.
+  Risk: errors can be silently swallowed if you catch too broadly.
+
+ERROR-VALUE-BASED (Go, Rust, C):
+  Functions signal errors by returning them alongside the result. The caller must explicitly check for and handle the error before proceeding.
+
+  Go convention — every function that can fail returns (result, error):
+    data, err := readFile("config.json")
+    if err != nil {
+        log.Fatal("Could not read config:", err)
+    }
+    // only reaches here if err is nil (no error)
+
+  Rust convention — every fallible function returns Result<T, E>:
+    let contents = fs::read_to_string("config.json");
+    match contents {
+        Ok(text) => println!("{}", text),
+        Err(e)   => eprintln!("Error: {}", e),
+    }
+
+  Advantage: errors are impossible to accidentally ignore — the compiler forces you to handle them.
+  Risk: code can become verbose with error checks after every call.
+
+THE ? OPERATOR (RUST) AND ERR PROPAGATION
+Rust's ? operator is a shorthand for "if this is an error, return it immediately from this function":
+
+  fn read_config() -> Result<String, io::Error> {
+      let contents = fs::read_to_string("config.json")?;  // return error if any
+      Ok(contents)
+  }
+
+This makes error propagation concise without hiding it.
+
+TYPES OF ERRORS
+Understanding what kind of error you have helps you decide how to handle it.
+
+  Syntax errors    — the code is not valid; caught at compile/parse time before the program runs.
+                     Example: missing a closing parenthesis.
+
+  Runtime errors   — the code is valid but something goes wrong during execution.
+                     Example: dividing by zero, accessing an index that does not exist.
+
+  Logic errors     — the code runs without crashing but produces the wrong result.
+                     Example: using + instead of * in a calculation. No error is thrown — this is the hardest type to find.
+
+CUSTOM EXCEPTIONS / ERRORS
+Most languages let you define your own error types for domain-specific problems.
+
+Python:
+  class InsufficientFundsError(Exception):
+      def __init__(self, balance, amount):
+          self.balance = balance
+          self.amount = amount
+          super().__init__(f"Cannot withdraw {amount}. Balance is only {balance}.")
+
+  def withdraw(balance, amount):
+      if amount > balance:
+          raise InsufficientFundsError(balance, amount)
+      return balance - amount
+
+  try:
+      withdraw(50, 100)
+  except InsufficientFundsError as e:
+      print(e)   # Cannot withdraw 100. Balance is only 50.
+
+JavaScript:
+  class InsufficientFundsError extends Error {
+      constructor(balance, amount) {
+          super(\`Cannot withdraw \${amount}. Balance is only \${balance}.\`);
+          this.name = "InsufficientFundsError";
+      }
+  }
+
+  function withdraw(balance, amount) {
+      if (amount > balance) throw new InsufficientFundsError(balance, amount);
+      return balance - amount;
+  }
+
+BEST PRACTICES FOR ERROR HANDLING
+  1. Catch specific errors, not all errors. Catching a broad Exception or Error can hide bugs you should know about.
+  2. Never silently swallow errors. At minimum, log them.
+  3. Use finally / ensure to release resources — always, even if no error occurred.
+  4. Fail fast and loudly in development; fail gracefully in production.
+  5. Write error messages for humans. "File not found: config.json" is better than "Error code 2".
+  6. Validate input before processing it — prevent errors rather than catch them.
+
+WHAT LANGUAGES DO NOT HAVE
+C is the most significant language with no built-in error handling mechanism. C functions signal errors by returning a special value (usually -1 or NULL) or by setting a global errno variable. The caller must check these return values manually — the language enforces nothing.
+
+  FILE *file = fopen("data.txt", "r");
+  if (file == NULL) {
+      perror("Could not open file");   // prints system error message
+      return 1;
+  }
+
+This is powerful but dangerous — forgetting to check a return value is a common source of bugs and security vulnerabilities in C programs.`,
+      quiz: [
+        {
+          question: 'What does the "finally" block do in a try/catch/finally structure?',
+          options: [
+            'It runs only when an error occurs',
+            'It runs only when no error occurs',
+            'It always runs, whether an error occurred or not',
+            'It re-throws the caught error',
+          ],
+          answer: 'It always runs, whether an error occurred or not',
+        },
+        {
+          question: 'Which of the following languages does NOT use try/catch for error handling?',
+          options: ['Python', 'Java', 'Go', 'Ruby'],
+          answer: 'Go',
+        },
+        {
+          question: 'What is a logic error?',
+          options: [
+            'An error caught by the compiler before the program runs',
+            'An error that crashes the program at runtime',
+            'A mistake where the code runs without crashing but produces the wrong result',
+            'An error caused by a missing semicolon',
+          ],
+          answer: 'A mistake where the code runs without crashing but produces the wrong result',
+        },
+      ],
+      exercise: {
+        prompt: 'Write a Python function called safe_divide(a, b) that returns a divided by b. Use try/except to catch a ZeroDivisionError and return the string "Cannot divide by zero" instead of crashing. Test it by calling it with (10, 2) and (5, 0) and printing both results.',
+        starterCode: `def safe_divide(a, b):
+    # Use try/except here
+    pass
+
+print(safe_divide(10, 2))
+print(safe_divide(5, 0))`,
+        solution: `def safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "Cannot divide by zero"
+
+print(safe_divide(10, 2))   # 5.0
+print(safe_divide(5, 0))    # Cannot divide by zero`,
       },
     },
   ],

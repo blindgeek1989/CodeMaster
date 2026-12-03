@@ -393,6 +393,20 @@ body {
   margin-bottom: 0;
 }
 
+.lesson-content .lesson-list {
+  margin: 0 0 0.75rem 1.4rem;
+  padding: 0;
+  line-height: 1.8;
+}
+
+.lesson-content .lesson-list li {
+  margin-bottom: 0.3rem;
+}
+
+.lesson-content .lesson-list:last-child {
+  margin-bottom: 0;
+}
+
 .lesson-content .lesson-section-heading {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   font-size: 0.8rem;

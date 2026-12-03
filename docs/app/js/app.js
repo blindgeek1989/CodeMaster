@@ -811,9 +811,15 @@ function isContentHeading(text) {
   return text.length > 0 && /[A-Z]/.test(text) && !/[a-z]/.test(text);
 }
 
+const isUnorderedItem = (line) => /^\s*[-*]\s+\S/.test(line);
+const isOrderedItem   = (line) => /^\s*\d+[.)]\s+\S/.test(line);
+const getItemText     = (line) => line.replace(/^\s*(?:[-*]|\d+[.)]) /, '').trim();
+
 function parseAndRenderText(text, container) {
   const lines = text.split('\n');
-  let pendingLines = [];
+  let pendingLines  = [];
+  let currentList     = null;
+  let currentListType = null;
 
   const flushParagraph = () => {
     const joined = pendingLines.join('\n').trimEnd();
@@ -826,21 +832,57 @@ function parseAndRenderText(text, container) {
     pendingLines = [];
   };
 
+  const flushList = () => {
+    if (currentList) {
+      container.appendChild(currentList);
+      currentList     = null;
+      currentListType = null;
+    }
+  };
+
+  const appendListItem = (tag, line) => {
+    flushParagraph();
+    if (currentListType !== tag) {
+      flushList();
+      currentList = document.createElement(tag);
+      currentList.className = 'lesson-list';
+      currentListType = tag;
+    }
+    const li = document.createElement('li');
+    li.textContent = getItemText(line);
+    currentList.appendChild(li);
+  };
+
   for (const line of lines) {
     const trimmed = line.trim();
+
     if (!trimmed) {
       flushParagraph();
+      // empty lines break paragraphs but do NOT break lists — a numbered list
+      // with blank lines between multi-line items must stay one <ol>
+    } else if (isUnorderedItem(line)) {
+      appendListItem('ul', line);
+    } else if (isOrderedItem(line)) {
+      appendListItem('ol', line);
+    } else if (currentList && /^ {3}/.test(line)) {
+      // indented continuation — append to the last <li>
+      const lastLi = currentList.lastElementChild;
+      if (lastLi) lastLi.textContent += ' ' + trimmed;
     } else if (isContentHeading(trimmed)) {
       flushParagraph();
+      flushList();
       const h = document.createElement('h2');
       h.className = 'lesson-section-heading';
       h.textContent = trimmed;
       container.appendChild(h);
     } else {
+      flushList();
       pendingLines.push(line.trim());
     }
   }
+
   flushParagraph();
+  flushList();
 }
 
 function buildContentTable(block) {

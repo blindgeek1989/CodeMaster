@@ -33,9 +33,6 @@
   <script src="data/glossary-content.js"></script>
 </head>
 <body>
-  <!-- Skip to main content -->
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
   <!-- Screen reader announcer (aria-live region) -->
   <div
     id="sr-announcer"
@@ -90,7 +87,7 @@
         <span id="app-version-display" class="app-version" aria-label="Application version"></span>
       </div>
 
-      <div class="header-toolbar">
+      <nav class="header-toolbar" aria-label="Application">
         <button id="home-btn" class="toolbar-btn" aria-label="Go to home screen">Home</button>
 
         <div class="header-search" role="search">
@@ -130,7 +127,7 @@
         <button id="glossary-btn" class="toolbar-btn">Glossary</button>
         <button id="feedback-btn" class="toolbar-btn" aria-label="Send feedback or report a bug">Feedback</button>
         <button id="help-btn" class="toolbar-btn" aria-label="Help and support">Help</button>
-      </div>
+      </nav>
     </header>
 
     <!-- Bookmarks panel (drops down from header) -->

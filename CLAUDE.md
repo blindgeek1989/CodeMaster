@@ -77,7 +77,6 @@ To add a new module, create `src/renderer/data/<name>-content.js` following this
 - All form inputs must have associated `<label>` elements
 - Dynamic content changes must use `aria-live` regions or `announce()` to notify screen readers
 - When a new view loads, focus must move to the `<h1>` or first logical heading
-- The `skip-link` must always be the first focusable element
 - Reading order in HTML source must match the intended logical reading order
 
 ## Running the app

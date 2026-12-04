@@ -4,6 +4,11 @@ All notable changes to CodeMaster are documented here.
 When you publish a GitHub Release, paste the relevant section into the release notes
 so users see "What's new" in the update notification.
 
+## [1.9.4] - 2026-12-04
+
+### Changed
+- Replaced skip-to-main link with proper ARIA landmark navigation — the header toolbar is now a `<nav aria-label="Application">` landmark, giving screen readers (NVDA, JAWS, Narrator) four navigable regions: banner, navigation, search, and main. This follows the Windows desktop app accessibility standard; skip links are a web-only workaround that is redundant when landmarks are properly structured.
+
 ## [1.5.0] - 2026-07-31
 
 ### Fixed

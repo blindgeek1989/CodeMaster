@@ -63,25 +63,6 @@ body {
   border-radius: 2px;
 }
 
-/* ===== Skip Link ===== */
-.skip-link {
-  position: absolute;
-  top: -100%;
-  left: 1rem;
-  background: var(--focus-ring);
-  color: #000;
-  font-weight: 700;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--radius);
-  text-decoration: none;
-  font-size: 1rem;
-  z-index: 9999;
-  transition: top 0.15s ease;
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
 
 /* ===== Layout ===== */
 .app-layout {

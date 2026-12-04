@@ -4,6 +4,14 @@ All notable changes to CodeMaster are documented here.
 When you publish a GitHub Release, paste the relevant section into the release notes
 so users see "What's new" in the update notification.
 
+## [1.9.5] - 2026-12-04
+
+### Added
+- **Knowledge Check quiz** — 10 questions across programming fundamentals, HTML, CSS, JavaScript, Git, and web concepts. Shows one question at a time with a progress bar. Results display strong and weak areas then recommend the best module to start with, with options to jump straight there, set a goal instead, or browse freely.
+- **Goal-first learning paths** — 6 curated goals (Personal Website / Portfolio, Interactive Web App, Automate Tasks & Scripts, Backend / Server-Side App, Data Analysis & Databases, Break Into Tech). Each maps modules into an ordered sequence with real project milestones between steps. The chosen goal persists across sessions.
+- **Active-goal banner on the welcome screen** — when a goal is set, the two path cards are replaced by a progress banner showing the goal name, modules complete, and Resume / Change goal buttons.
+- **Goal context in module view** — opening a module that is on the active path shows a "Step X of Y in [Goal]" banner and displays the project milestone for that module so learners always know what they are building toward.
+
 ## [1.9.4] - 2026-12-04
 
 ### Changed

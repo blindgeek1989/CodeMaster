@@ -54,6 +54,147 @@ const MODULE_DEFS = [
   { id: 'scrum-exam',           icon: '📝', label: 'Scrum Exam Prep',       prereqs: ['scrum-master'], category: 'advanced' },
 ];
 
+// ===== Learning goals =====
+const LEARNING_GOALS = [
+  {
+    id: 'personal-website',
+    icon: '🌐',
+    label: 'Personal Website / Portfolio',
+    description: 'Build a site to showcase who you are and what you do.',
+    modules: ['html', 'css', 'javascript', 'git', 'github'],
+    milestones: [
+      { afterModule: 'html',       title: 'Your First Page',     prompt: 'Build an HTML page with your name, a short bio, and a list of your skills or hobbies.' },
+      { afterModule: 'css',        title: 'Make It Look Good',   prompt: 'Add a colour scheme, choose fonts, and lay out your page so it looks polished.' },
+      { afterModule: 'javascript', title: 'Add Interactivity',   prompt: 'Add a dark mode toggle, an image gallery, or a contact form with client-side validation.' },
+      { afterModule: 'github',     title: 'Go Live',             prompt: 'Push your project to GitHub and enable GitHub Pages so it has a real, shareable URL.' },
+    ],
+  },
+  {
+    id: 'interactive-web-app',
+    icon: '⚡',
+    label: 'Interactive Web App',
+    description: 'Build a dynamic app that fetches data and responds to users in real time.',
+    modules: ['html', 'css', 'javascript', 'async-js', 'git', 'github'],
+    milestones: [
+      { afterModule: 'javascript', title: 'Build the UI',        prompt: 'Create a to-do list or note-taking app with add, edit, and delete functionality using vanilla JS.' },
+      { afterModule: 'async-js',   title: 'Fetch Real Data',     prompt: 'Replace any mock data with a live public API — weather, quotes, GitHub repos, or similar.' },
+      { afterModule: 'github',     title: 'Ship It',             prompt: 'Deploy your app to GitHub Pages or Netlify and share the live link.' },
+    ],
+  },
+  {
+    id: 'automation',
+    icon: '🤖',
+    label: 'Automate Tasks & Scripts',
+    description: 'Write scripts that save time on repetitive tasks.',
+    modules: ['think', 'python', 'powershell', 'git'],
+    milestones: [
+      { afterModule: 'python',     title: 'Your First Script',   prompt: 'Write a Python script that renames files in a folder, generates a report from a CSV, or scrapes a web page.' },
+      { afterModule: 'powershell', title: 'Windows Automation',  prompt: 'Write a PowerShell script that automates a task you do manually every day.' },
+      { afterModule: 'git',        title: 'Back It Up',          prompt: 'Version-control your scripts in a Git repository with a good README.' },
+    ],
+  },
+  {
+    id: 'backend-api',
+    icon: '🟢',
+    label: 'Backend / Server-Side App',
+    description: 'Build an API or server that powers web and mobile clients.',
+    modules: ['javascript', 'async-js', 'nodejs', 'sql', 'git', 'github'],
+    milestones: [
+      { afterModule: 'nodejs',     title: 'Your First API',      prompt: 'Build an Express API with at least two routes that return JSON data.' },
+      { afterModule: 'sql',        title: 'Add a Database',      prompt: 'Connect your API to a SQLite database and persist data across restarts.' },
+      { afterModule: 'github',     title: 'Deploy It',           prompt: 'Push your project to GitHub and deploy to Railway or Render.' },
+    ],
+  },
+  {
+    id: 'data-analysis',
+    icon: '📊',
+    label: 'Data Analysis & Databases',
+    description: 'Query, analyse, and visualise data using Python and SQL.',
+    modules: ['think', 'python', 'sql', 'git'],
+    milestones: [
+      { afterModule: 'python',     title: 'Analyse a Dataset',   prompt: 'Load a CSV file, clean it, and calculate summary statistics using Python.' },
+      { afterModule: 'sql',        title: 'Query Real Data',     prompt: 'Write SQL queries that answer 5 interesting questions about a dataset of your choice.' },
+      { afterModule: 'git',        title: 'Share Your Work',     prompt: 'Publish your analysis scripts or notebook to GitHub with a README explaining your findings.' },
+    ],
+  },
+  {
+    id: 'career-tech',
+    icon: '💼',
+    label: 'Break Into Tech',
+    description: 'Build a solid foundation for a career in web development.',
+    modules: ['think', 'html', 'css', 'javascript', 'git', 'github', 'aria'],
+    milestones: [
+      { afterModule: 'javascript', title: 'Portfolio Project',   prompt: 'Build a 3-page portfolio site using HTML, CSS, and vanilla JS with at least one interactive feature.' },
+      { afterModule: 'aria',       title: 'Accessible Portfolio',prompt: 'Audit your portfolio with a screen reader and fix any accessibility issues you find.' },
+      { afterModule: 'github',     title: 'Professional Presence', prompt: 'Push all your projects to GitHub with good READMEs and pin the best ones to your profile.' },
+    ],
+  },
+];
+
+// ===== Diagnostic quiz questions =====
+const DIAGNOSTIC_QUESTIONS = [
+  {
+    area: 'programming',
+    question: 'What is a function in programming?',
+    options: ['A type of variable that stores numbers', 'A reusable block of code that performs a specific task', 'A rule for how text looks on screen', 'A connection to an external server'],
+    answer: 1,
+  },
+  {
+    area: 'programming',
+    question: 'What does a loop do?',
+    options: ['Stops execution of the program', 'Repeats a block of code while a condition is true', 'Defines a new variable', 'Connects two files together'],
+    answer: 1,
+  },
+  {
+    area: 'html',
+    question: 'Which HTML element defines the most important heading on a page?',
+    options: ['<div>', '<header>', '<h1>', '<title>'],
+    answer: 2,
+  },
+  {
+    area: 'html',
+    question: 'What does the alt attribute on an <img> element do?',
+    options: ['Sets the image file path', 'Sets the tooltip shown on hover', 'Describes the image for screen readers and when the image cannot load', 'Controls the image size'],
+    answer: 2,
+  },
+  {
+    area: 'css',
+    question: 'Which CSS property changes the text colour?',
+    options: ['font-color', 'text-color', 'foreground', 'color'],
+    answer: 3,
+  },
+  {
+    area: 'css',
+    question: 'What does display: flex do to a container?',
+    options: ['Hides the element', 'Makes children stack into a flexible row or column layout', 'Makes the element fill the full viewport', 'Applies a grid layout'],
+    answer: 1,
+  },
+  {
+    area: 'javascript',
+    question: 'What does const mean in JavaScript?',
+    options: ['The variable can be changed freely', 'The variable is only available inside loops', 'The variable cannot be reassigned after declaration', 'The variable is a constant number type'],
+    answer: 2,
+  },
+  {
+    area: 'javascript',
+    question: 'What does document.getElementById(\'btn\') return?',
+    options: ['All elements with id="btn"', 'A new element with that id', 'The first element in the document with id="btn"', 'The text content of #btn'],
+    answer: 2,
+  },
+  {
+    area: 'git',
+    question: 'What does git commit do?',
+    options: ['Uploads your code to GitHub', 'Downloads the latest changes from a remote', 'Saves a snapshot of your staged changes to the local repository', 'Creates a new branch'],
+    answer: 2,
+  },
+  {
+    area: 'web',
+    question: 'What is the difference between HTML and CSS?',
+    options: ['They are the same technology with different names', 'HTML structures and describes content; CSS controls its visual presentation', 'CSS structures content; HTML styles it', 'HTML is for server code; CSS runs in the browser'],
+    answer: 1,
+  },
+];
+
 // ===== Languages that support real code execution =====
 const EXECUTABLE_LANGUAGES = new Set(['python', 'sql', 'powershell']);
 
@@ -65,6 +206,7 @@ let state = {
   activeModuleId: null,
   currentLessonIndex: -1,   // -1 = module intro screen
   completedLessons: {},      // { moduleId: Set<number> }
+  activeGoal: null,          // goalId or null
 };
 
 // ===== DOM refs =====
@@ -707,6 +849,28 @@ function loadModule(moduleId) {
   header.appendChild(desc);
   mainContent.appendChild(header);
 
+  // Goal path context banner
+  if (state.activeGoal) {
+    const goal = LEARNING_GOALS.find(g => g.id === state.activeGoal);
+    if (goal) {
+      const stepIdx = goal.modules.indexOf(moduleId);
+      if (stepIdx !== -1) {
+        const ctxBanner = document.createElement('div');
+        ctxBanner.className = 'goal-context-banner';
+        ctxBanner.setAttribute('role', 'note');
+        const ctxText = document.createElement('span');
+        ctxText.textContent = `${goal.icon} ${goal.label} — Step ${stepIdx + 1} of ${goal.modules.length}`;
+        const pathLink = document.createElement('button');
+        pathLink.className = 'link-btn';
+        pathLink.textContent = 'View full path';
+        pathLink.addEventListener('click', () => showGoalPath(state.activeGoal));
+        ctxBanner.appendChild(ctxText);
+        ctxBanner.appendChild(pathLink);
+        mainContent.appendChild(ctxBanner);
+      }
+    }
+  }
+
   // Prerequisites notice
   const def = MODULE_DEFS.find(d => d.id === moduleId);
   if (def && def.prereqs && def.prereqs.length > 0) {
@@ -769,6 +933,46 @@ function loadModule(moduleId) {
 
   overviewSection.appendChild(lessonList);
   mainContent.appendChild(overviewSection);
+
+  // Milestone prompt (if this module has one in the active goal)
+  if (state.activeGoal) {
+    const goal = LEARNING_GOALS.find(g => g.id === state.activeGoal);
+    if (goal) {
+      const milestone = goal.milestones.find(m => m.afterModule === moduleId);
+      if (milestone) {
+        const ms = document.createElement('div');
+        ms.className = 'module-milestone';
+        ms.setAttribute('role', 'note');
+        ms.setAttribute('aria-label', 'Project milestone for this module');
+
+        const msHeader = document.createElement('div');
+        msHeader.className = 'module-milestone-header';
+
+        const msFlag = document.createElement('span');
+        msFlag.setAttribute('aria-hidden', 'true');
+        msFlag.textContent = '🏁';
+
+        const msBadge = document.createElement('span');
+        msBadge.className = 'milestone-badge';
+        msBadge.textContent = 'Project milestone';
+
+        msHeader.appendChild(msFlag);
+        msHeader.appendChild(msBadge);
+
+        const msTitle = document.createElement('h2');
+        msTitle.className = 'module-milestone-title';
+        msTitle.textContent = milestone.title;
+
+        const msPrompt = document.createElement('p');
+        msPrompt.textContent = milestone.prompt;
+
+        ms.appendChild(msHeader);
+        ms.appendChild(msTitle);
+        ms.appendChild(msPrompt);
+        mainContent.appendChild(ms);
+      }
+    }
+  }
 
   // Start button
   const startWrap = document.createElement('div');
@@ -1213,6 +1417,19 @@ function loadProgress() {
       if (Array.isArray(indices)) state.completedLessons[id] = new Set(indices);
     }
   } catch (_) {}
+}
+
+// ===== Active goal persistence =====
+function loadActiveGoal() {
+  try {
+    const id = localStorage.getItem('codemaster-active-goal');
+    if (id && LEARNING_GOALS.find(g => g.id === id)) state.activeGoal = id;
+  } catch (_) {}
+}
+
+function saveActiveGoal(goalId) {
+  state.activeGoal = goalId || null;
+  try { localStorage.setItem('codemaster-active-goal', goalId || ''); } catch (_) {}
 }
 
 // ===== Last position — resume dialog =====
@@ -1946,6 +2163,535 @@ function buildExercise(exercise, lessonTitle, moduleId) {
   return section;
 }
 
+// ===== Goal selector =====
+function showGoalSelector() {
+  mainContent.innerHTML = '';
+  const section = document.createElement('section');
+  section.setAttribute('aria-labelledby', 'goals-heading');
+
+  const backBtn = document.createElement('button');
+  backBtn.className = 'btn-back';
+  backBtn.textContent = '← Back to home';
+  backBtn.addEventListener('click', showWelcome);
+  section.appendChild(backBtn);
+
+  const h1 = document.createElement('h1');
+  h1.id = 'goals-heading';
+  h1.textContent = 'What do you want to build?';
+  section.appendChild(h1);
+
+  const intro = document.createElement('p');
+  intro.textContent = 'Choose a goal and we\'ll map out a learning path with real project milestones built in.';
+  section.appendChild(intro);
+
+  const grid = document.createElement('ul');
+  grid.className = 'goal-cards';
+  grid.setAttribute('role', 'list');
+
+  LEARNING_GOALS.forEach(goal => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.className = 'goal-card';
+    if (state.activeGoal === goal.id) btn.classList.add('active');
+    btn.setAttribute('aria-pressed', state.activeGoal === goal.id ? 'true' : 'false');
+
+    const iconEl = document.createElement('span');
+    iconEl.className = 'goal-card-icon';
+    iconEl.setAttribute('aria-hidden', 'true');
+    iconEl.textContent = goal.icon;
+
+    const content = document.createElement('span');
+    content.className = 'goal-card-content';
+
+    const labelEl = document.createElement('strong');
+    labelEl.textContent = goal.label;
+
+    const descEl = document.createElement('span');
+    descEl.className = 'goal-card-desc';
+    descEl.textContent = goal.description;
+
+    const metaEl = document.createElement('span');
+    metaEl.className = 'goal-card-meta';
+    metaEl.textContent = goal.modules.map(id => {
+      const def = MODULE_DEFS.find(d => d.id === id);
+      return def ? def.label : id;
+    }).join(' → ');
+
+    content.appendChild(labelEl);
+    content.appendChild(descEl);
+    content.appendChild(metaEl);
+    btn.appendChild(iconEl);
+    btn.appendChild(content);
+    btn.addEventListener('click', () => showGoalPath(goal.id));
+    li.appendChild(btn);
+    grid.appendChild(li);
+  });
+
+  section.appendChild(grid);
+  mainContent.appendChild(section);
+  announce('Choose a goal. ' + LEARNING_GOALS.length + ' options available.');
+  h1.setAttribute('tabindex', '-1');
+  h1.focus();
+}
+
+// ===== Goal path =====
+function showGoalPath(goalId) {
+  const goal = LEARNING_GOALS.find(g => g.id === goalId);
+  if (!goal) return;
+
+  mainContent.innerHTML = '';
+  const section = document.createElement('section');
+  section.setAttribute('aria-labelledby', 'goal-path-heading');
+
+  const backBtn = document.createElement('button');
+  backBtn.className = 'btn-back';
+  backBtn.textContent = '← All goals';
+  backBtn.addEventListener('click', showGoalSelector);
+  section.appendChild(backBtn);
+
+  const header = document.createElement('div');
+  header.className = 'goal-path-header';
+
+  const iconEl = document.createElement('span');
+  iconEl.className = 'goal-path-icon';
+  iconEl.setAttribute('aria-hidden', 'true');
+  iconEl.textContent = goal.icon;
+
+  const h1 = document.createElement('h1');
+  h1.id = 'goal-path-heading';
+  h1.textContent = goal.label;
+
+  const descEl = document.createElement('p');
+  descEl.textContent = goal.description;
+
+  header.appendChild(iconEl);
+  header.appendChild(h1);
+  header.appendChild(descEl);
+  section.appendChild(header);
+
+  // Path steps
+  const pathSection = document.createElement('section');
+  pathSection.setAttribute('aria-label', 'Learning path');
+  pathSection.className = 'goal-path-steps';
+
+  const pathHeading = document.createElement('h2');
+  pathHeading.textContent = 'Your learning path';
+  pathSection.appendChild(pathHeading);
+
+  const list = document.createElement('ol');
+  list.className = 'goal-path-list';
+
+  goal.modules.forEach((moduleId, i) => {
+    const mod = MODULES[moduleId];
+    const def = MODULE_DEFS.find(d => d.id === moduleId);
+    if (!mod || !def) return;
+
+    const done = state.completedLessons[moduleId] &&
+      state.completedLessons[moduleId].size >= mod.lessons.length;
+
+    const li = document.createElement('li');
+    li.className = 'goal-path-step' + (done ? ' completed' : '');
+
+    const stepBtn = document.createElement('button');
+    stepBtn.className = 'goal-path-module-btn';
+    stepBtn.setAttribute('aria-label',
+      `${def.label} — ${mod.lessons.length} lessons${done ? ', completed' : ''}. Click to open.`);
+
+    const numEl = document.createElement('span');
+    numEl.className = 'goal-step-num';
+    numEl.setAttribute('aria-hidden', 'true');
+    numEl.textContent = done ? '✓' : String(i + 1);
+
+    const stepIcon = document.createElement('span');
+    stepIcon.className = 'goal-step-icon';
+    stepIcon.setAttribute('aria-hidden', 'true');
+    stepIcon.textContent = def.icon;
+
+    const stepBody = document.createElement('span');
+    stepBody.className = 'goal-step-body';
+
+    const stepLabel = document.createElement('span');
+    stepLabel.className = 'goal-step-label';
+    stepLabel.textContent = def.label;
+
+    const stepMeta = document.createElement('span');
+    stepMeta.className = 'goal-step-meta';
+    stepMeta.textContent = mod.lessons.length + ' lessons';
+
+    stepBody.appendChild(stepLabel);
+    stepBody.appendChild(stepMeta);
+    stepBtn.appendChild(numEl);
+    stepBtn.appendChild(stepIcon);
+    stepBtn.appendChild(stepBody);
+    stepBtn.addEventListener('click', () => {
+      saveActiveGoal(goalId);
+      loadModule(moduleId);
+    });
+    li.appendChild(stepBtn);
+
+    // Milestone after this module?
+    const milestone = goal.milestones.find(m => m.afterModule === moduleId);
+    if (milestone) {
+      const ms = document.createElement('div');
+      ms.className = 'goal-milestone-card';
+      ms.setAttribute('role', 'note');
+
+      const msHeader = document.createElement('div');
+      msHeader.className = 'goal-milestone-header';
+
+      const msFlag = document.createElement('span');
+      msFlag.setAttribute('aria-hidden', 'true');
+      msFlag.textContent = '🏁';
+
+      const msBadge = document.createElement('span');
+      msBadge.className = 'milestone-badge';
+      msBadge.textContent = 'Project milestone';
+
+      msHeader.appendChild(msFlag);
+      msHeader.appendChild(msBadge);
+
+      const msTitle = document.createElement('strong');
+      msTitle.textContent = milestone.title;
+
+      const msPrompt = document.createElement('p');
+      msPrompt.textContent = milestone.prompt;
+
+      ms.appendChild(msHeader);
+      ms.appendChild(msTitle);
+      ms.appendChild(msPrompt);
+      li.appendChild(ms);
+    }
+
+    list.appendChild(li);
+  });
+
+  pathSection.appendChild(list);
+  section.appendChild(pathSection);
+
+  // Actions
+  const actions = document.createElement('div');
+  actions.className = 'goal-path-actions';
+
+  const firstIncomplete = goal.modules.find(id => {
+    const mod = MODULES[id];
+    return mod && (!state.completedLessons[id] || state.completedLessons[id].size < mod.lessons.length);
+  });
+  const isResume = state.activeGoal === goalId && firstIncomplete && firstIncomplete !== goal.modules[0];
+
+  const startBtn = document.createElement('button');
+  startBtn.className = 'btn-primary';
+  startBtn.textContent = isResume ? 'Resume path' : 'Start this path';
+  startBtn.addEventListener('click', () => {
+    saveActiveGoal(goalId);
+    loadModule(firstIncomplete || goal.modules[0]);
+    announce('Starting ' + goal.label + ' path.');
+  });
+  actions.appendChild(startBtn);
+
+  if (state.activeGoal === goalId) {
+    const clearBtn = document.createElement('button');
+    clearBtn.className = 'btn-secondary';
+    clearBtn.textContent = 'Clear goal';
+    clearBtn.addEventListener('click', () => {
+      saveActiveGoal(null);
+      announce('Goal cleared.');
+      showGoalSelector();
+    });
+    actions.appendChild(clearBtn);
+  }
+
+  section.appendChild(actions);
+  mainContent.appendChild(section);
+  announce(goal.label + '. ' + goal.modules.length + ' modules in this path.');
+  h1.setAttribute('tabindex', '-1');
+  h1.focus();
+}
+
+// ===== Diagnostic quiz =====
+function showDiagnosticQuiz() {
+  mainContent.innerHTML = '';
+  let currentQ = 0;
+  const answers = new Array(DIAGNOSTIC_QUESTIONS.length).fill(null);
+
+  const section = document.createElement('section');
+  section.setAttribute('aria-labelledby', 'quiz-heading');
+
+  const backBtn = document.createElement('button');
+  backBtn.className = 'btn-back';
+  backBtn.textContent = '← Back to home';
+  backBtn.addEventListener('click', showWelcome);
+  section.appendChild(backBtn);
+
+  const h1 = document.createElement('h1');
+  h1.id = 'quiz-heading';
+  h1.textContent = 'Knowledge Check';
+  section.appendChild(h1);
+
+  const intro = document.createElement('p');
+  intro.textContent = '10 quick questions to find where you are. There are no wrong answers — just be honest about what you know.';
+  section.appendChild(intro);
+
+  // Progress
+  const progressWrap = document.createElement('div');
+  progressWrap.className = 'quiz-progress';
+
+  const progressBar = document.createElement('div');
+  progressBar.className = 'quiz-progress-bar';
+  progressBar.setAttribute('role', 'progressbar');
+  progressBar.setAttribute('aria-valuemin', '0');
+  progressBar.setAttribute('aria-valuemax', String(DIAGNOSTIC_QUESTIONS.length));
+  progressBar.setAttribute('aria-valuenow', '1');
+  progressBar.setAttribute('aria-label', 'Quiz progress');
+
+  const progressFill = document.createElement('div');
+  progressFill.className = 'quiz-progress-fill';
+  progressBar.appendChild(progressFill);
+  progressWrap.appendChild(progressBar);
+  section.appendChild(progressWrap);
+
+  // Question container
+  const qWrap = document.createElement('div');
+  qWrap.className = 'quiz-question-container';
+  section.appendChild(qWrap);
+
+  mainContent.appendChild(section);
+
+  function renderQuestion(index) {
+    qWrap.innerHTML = '';
+    const q = DIAGNOSTIC_QUESTIONS[index];
+    const pct = ((index + 1) / DIAGNOSTIC_QUESTIONS.length) * 100;
+    progressFill.style.width = pct + '%';
+    progressBar.setAttribute('aria-valuenow', String(index + 1));
+
+    const counter = document.createElement('p');
+    counter.className = 'quiz-counter';
+    counter.setAttribute('aria-live', 'polite');
+    counter.textContent = `Question ${index + 1} of ${DIAGNOSTIC_QUESTIONS.length}`;
+
+    const qText = document.createElement('h2');
+    qText.className = 'quiz-question-text';
+    qText.textContent = q.question;
+
+    const optList = document.createElement('ul');
+    optList.className = 'quiz-options';
+    optList.setAttribute('role', 'list');
+
+    q.options.forEach((opt, i) => {
+      const li = document.createElement('li');
+      const btn = document.createElement('button');
+      btn.className = 'quiz-option-btn';
+      if (answers[index] === i) btn.classList.add('selected');
+      btn.setAttribute('aria-pressed', answers[index] === i ? 'true' : 'false');
+      btn.textContent = opt;
+      btn.addEventListener('click', () => {
+        answers[index] = i;
+        optList.querySelectorAll('.quiz-option-btn').forEach((b, bi) => {
+          b.classList.toggle('selected', bi === i);
+          b.setAttribute('aria-pressed', bi === i ? 'true' : 'false');
+        });
+        // Show or update next button
+        const existing = qWrap.querySelector('.quiz-nav .btn-primary');
+        if (!existing) {
+          const nav = qWrap.querySelector('.quiz-nav');
+          if (nav) {
+            if (index < DIAGNOSTIC_QUESTIONS.length - 1) {
+              const nextBtn = document.createElement('button');
+              nextBtn.className = 'btn-primary';
+              nextBtn.textContent = 'Next →';
+              nextBtn.addEventListener('click', () => { currentQ = index + 1; renderQuestion(currentQ); });
+              nav.appendChild(nextBtn);
+            } else {
+              const finishBtn = document.createElement('button');
+              finishBtn.className = 'btn-primary';
+              finishBtn.textContent = 'See my results';
+              finishBtn.addEventListener('click', () => showDiagnosticResults(answers));
+              nav.appendChild(finishBtn);
+            }
+          }
+        }
+      });
+      li.appendChild(btn);
+      optList.appendChild(li);
+    });
+
+    const nav = document.createElement('div');
+    nav.className = 'quiz-nav';
+
+    if (index > 0) {
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'btn-secondary';
+      prevBtn.textContent = '← Previous';
+      prevBtn.addEventListener('click', () => { currentQ = index - 1; renderQuestion(currentQ); });
+      nav.appendChild(prevBtn);
+    }
+
+    // If already answered, show next/finish immediately
+    if (answers[index] !== null) {
+      if (index < DIAGNOSTIC_QUESTIONS.length - 1) {
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'btn-primary';
+        nextBtn.textContent = 'Next →';
+        nextBtn.addEventListener('click', () => { currentQ = index + 1; renderQuestion(currentQ); });
+        nav.appendChild(nextBtn);
+      } else {
+        const finishBtn = document.createElement('button');
+        finishBtn.className = 'btn-primary';
+        finishBtn.textContent = 'See my results';
+        finishBtn.addEventListener('click', () => showDiagnosticResults(answers));
+        nav.appendChild(finishBtn);
+      }
+    }
+
+    qWrap.appendChild(counter);
+    qWrap.appendChild(qText);
+    qWrap.appendChild(optList);
+    qWrap.appendChild(nav);
+
+    qText.setAttribute('tabindex', '-1');
+    qText.focus();
+    announce(`Question ${index + 1} of ${DIAGNOSTIC_QUESTIONS.length}: ${q.question}`);
+  }
+
+  renderQuestion(0);
+}
+
+function showDiagnosticResults(answers) {
+  // Score by area
+  const areaCorrect = {}, areaTotal = {};
+  DIAGNOSTIC_QUESTIONS.forEach((q, i) => {
+    if (!areaTotal[q.area]) { areaTotal[q.area] = 0; areaCorrect[q.area] = 0; }
+    areaTotal[q.area]++;
+    if (answers[i] === q.answer) areaCorrect[q.area]++;
+  });
+
+  const totalScore = DIAGNOSTIC_QUESTIONS.filter((q, i) => answers[i] === q.answer).length;
+
+  // Recommend based on first weak area in learning order
+  const areaOrder = ['programming', 'html', 'css', 'javascript', 'git', 'web'];
+  const areaLabels = { programming: 'Programming fundamentals', html: 'HTML', css: 'CSS', javascript: 'JavaScript', git: 'Git & version control', web: 'Web concepts' };
+  const areaModules = { programming: 'think', html: 'html', css: 'css', javascript: 'javascript', git: 'git', web: 'html' };
+  const areaReasons = {
+    programming: 'Starting with programming thinking will make every other module click faster.',
+    html:        'HTML is the foundation of the web — everything else builds on it.',
+    css:         'You know HTML well. CSS is your logical next step.',
+    javascript:  'You have the foundations. JavaScript unlocks dynamic behaviour.',
+    git:         'You know the web stack well. Git is essential before any real project.',
+    web:         'Revisiting core HTML will fill in the gaps before moving on.',
+  };
+
+  let recommendedArea = areaOrder.find(a => (areaCorrect[a] || 0) < areaTotal[a]) || 'git';
+  const recommendedModuleId = areaModules[recommendedArea];
+  const recommendedReason   = areaReasons[recommendedArea];
+  const recDef = MODULE_DEFS.find(d => d.id === recommendedModuleId);
+
+  const weakAreas   = areaOrder.filter(a => areaTotal[a] && (areaCorrect[a] || 0) < areaTotal[a]).map(a => areaLabels[a]);
+  const strongAreas = areaOrder.filter(a => areaTotal[a] && areaCorrect[a] === areaTotal[a]).map(a => areaLabels[a]);
+
+  mainContent.innerHTML = '';
+  const section = document.createElement('section');
+  section.setAttribute('aria-labelledby', 'results-heading');
+
+  const h1 = document.createElement('h1');
+  h1.id = 'results-heading';
+  h1.textContent = 'Your Results';
+  section.appendChild(h1);
+
+  // Score badge
+  const scoreBadge = document.createElement('div');
+  scoreBadge.className = 'quiz-score-badge';
+  scoreBadge.setAttribute('aria-label', `You scored ${totalScore} out of ${DIAGNOSTIC_QUESTIONS.length}`);
+  const scoreNum = document.createElement('span');
+  scoreNum.className = 'quiz-score-num';
+  scoreNum.setAttribute('aria-hidden', 'true');
+  scoreNum.textContent = `${totalScore}/${DIAGNOSTIC_QUESTIONS.length}`;
+  const scoreLabel = document.createElement('span');
+  scoreLabel.className = 'quiz-score-label';
+  scoreLabel.setAttribute('aria-hidden', 'true');
+  scoreLabel.textContent = 'correct';
+  scoreBadge.appendChild(scoreNum);
+  scoreBadge.appendChild(scoreLabel);
+  section.appendChild(scoreBadge);
+
+  // Area breakdown
+  const breakdown = document.createElement('div');
+  breakdown.className = 'quiz-breakdown';
+
+  if (strongAreas.length) {
+    const strongBox = document.createElement('div');
+    strongBox.className = 'quiz-area-box quiz-area-strong';
+    const sh = document.createElement('h2');
+    sh.textContent = 'Strong areas';
+    const sl = document.createElement('ul');
+    strongAreas.forEach(a => { const li = document.createElement('li'); li.textContent = a; sl.appendChild(li); });
+    strongBox.appendChild(sh);
+    strongBox.appendChild(sl);
+    breakdown.appendChild(strongBox);
+  }
+
+  if (weakAreas.length) {
+    const weakBox = document.createElement('div');
+    weakBox.className = 'quiz-area-box quiz-area-weak';
+    const wh = document.createElement('h2');
+    wh.textContent = 'Areas to focus on';
+    const wl = document.createElement('ul');
+    weakAreas.forEach(a => { const li = document.createElement('li'); li.textContent = a; wl.appendChild(li); });
+    weakBox.appendChild(wh);
+    weakBox.appendChild(wl);
+    breakdown.appendChild(weakBox);
+  }
+
+  section.appendChild(breakdown);
+
+  // Recommendation
+  const rec = document.createElement('div');
+  rec.className = 'quiz-recommendation';
+  rec.setAttribute('role', 'note');
+
+  const recH = document.createElement('h2');
+  recH.textContent = 'Recommended starting point';
+
+  const recModule = document.createElement('p');
+  recModule.className = 'quiz-rec-module';
+  recModule.textContent = recDef ? `${recDef.icon} ${recDef.label}` : recommendedModuleId;
+
+  const recReason = document.createElement('p');
+  recReason.textContent = recommendedReason;
+
+  rec.appendChild(recH);
+  rec.appendChild(recModule);
+  rec.appendChild(recReason);
+  section.appendChild(rec);
+
+  // Actions
+  const actions = document.createElement('div');
+  actions.className = 'quiz-result-actions';
+
+  const startBtn = document.createElement('button');
+  startBtn.className = 'btn-primary';
+  startBtn.textContent = `Start with ${recDef ? recDef.label : recommendedModuleId}`;
+  startBtn.addEventListener('click', () => loadModule(recommendedModuleId));
+
+  const goalBtn = document.createElement('button');
+  goalBtn.className = 'btn-secondary';
+  goalBtn.textContent = 'Set a learning goal instead';
+  goalBtn.addEventListener('click', showGoalSelector);
+
+  const homeBtn2 = document.createElement('button');
+  homeBtn2.className = 'btn-secondary';
+  homeBtn2.textContent = 'Browse all modules';
+  homeBtn2.addEventListener('click', showWelcome);
+
+  actions.appendChild(startBtn);
+  actions.appendChild(goalBtn);
+  actions.appendChild(homeBtn2);
+  section.appendChild(actions);
+
+  mainContent.appendChild(section);
+  announce(`Results: ${totalScore} out of ${DIAGNOSTIC_QUESTIONS.length}. Recommended start: ${recDef ? recDef.label : recommendedModuleId}.`);
+  h1.setAttribute('tabindex', '-1');
+  h1.focus();
+}
+
 // ===== Welcome screen =====
 function buildModuleCards(welcome) {
   const filtered = activeCategory === 'all'
@@ -2026,8 +2772,110 @@ function showWelcome() {
   const p1 = document.createElement('p');
   p1.textContent = 'A guided coding curriculum for the modern web developer.';
 
-  const p2 = document.createElement('p');
-  p2.textContent = 'Choose a module below to get started.';
+  welcome.appendChild(h1);
+  welcome.appendChild(p1);
+
+  // ---- Active goal banner (shown when a goal is set) ----
+  if (state.activeGoal) {
+    const goal = LEARNING_GOALS.find(g => g.id === state.activeGoal);
+    if (goal) {
+      const completedCount = goal.modules.filter(id => {
+        const mod = MODULES[id];
+        return mod && state.completedLessons[id] && state.completedLessons[id].size >= mod.lessons.length;
+      }).length;
+
+      const banner = document.createElement('div');
+      banner.className = 'active-goal-banner';
+      banner.setAttribute('role', 'region');
+      banner.setAttribute('aria-label', 'Active learning goal');
+
+      const bannerLeft = document.createElement('div');
+      bannerLeft.className = 'active-goal-banner-left';
+
+      const bannerTitle = document.createElement('strong');
+      bannerTitle.textContent = `${goal.icon} ${goal.label}`;
+
+      const bannerProgress = document.createElement('span');
+      bannerProgress.className = 'active-goal-progress';
+      bannerProgress.textContent = `${completedCount} of ${goal.modules.length} modules complete`;
+
+      bannerLeft.appendChild(bannerTitle);
+      bannerLeft.appendChild(bannerProgress);
+
+      const bannerActions = document.createElement('div');
+      bannerActions.className = 'active-goal-banner-actions';
+
+      const continueBtn = document.createElement('button');
+      continueBtn.className = 'btn-primary';
+      continueBtn.textContent = completedCount > 0 ? 'Resume path' : 'View path';
+      continueBtn.addEventListener('click', () => showGoalPath(state.activeGoal));
+
+      const changeBtn = document.createElement('button');
+      changeBtn.className = 'btn-secondary';
+      changeBtn.textContent = 'Change goal';
+      changeBtn.addEventListener('click', showGoalSelector);
+
+      bannerActions.appendChild(continueBtn);
+      bannerActions.appendChild(changeBtn);
+      banner.appendChild(bannerLeft);
+      banner.appendChild(bannerActions);
+      welcome.appendChild(banner);
+    }
+  } else {
+    // ---- Get-started section (shown when no goal is set) ----
+    const getStarted = document.createElement('section');
+    getStarted.className = 'get-started-section';
+    getStarted.setAttribute('aria-labelledby', 'get-started-heading');
+
+    const gsHeading = document.createElement('h2');
+    gsHeading.id = 'get-started-heading';
+    gsHeading.textContent = 'How would you like to get started?';
+    getStarted.appendChild(gsHeading);
+
+    const gsCards = document.createElement('div');
+    gsCards.className = 'get-started-cards';
+
+    function makePathCard(icon, title, desc, onClick) {
+      const btn = document.createElement('button');
+      btn.className = 'get-started-card';
+      const iconEl = document.createElement('span');
+      iconEl.className = 'get-started-card-icon';
+      iconEl.setAttribute('aria-hidden', 'true');
+      iconEl.textContent = icon;
+      const bodyEl = document.createElement('span');
+      bodyEl.className = 'get-started-card-body';
+      const titleEl = document.createElement('strong');
+      titleEl.textContent = title;
+      const descEl = document.createElement('span');
+      descEl.textContent = desc;
+      bodyEl.appendChild(titleEl);
+      bodyEl.appendChild(descEl);
+      btn.appendChild(iconEl);
+      btn.appendChild(bodyEl);
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    gsCards.appendChild(makePathCard(
+      '🧠', 'Find my starting point',
+      'Answer 10 quick questions to see what you already know and get a personalised recommendation.',
+      showDiagnosticQuiz
+    ));
+    gsCards.appendChild(makePathCard(
+      '🎯', 'Build something specific',
+      'Choose a project goal and get a step-by-step learning path with real project milestones.',
+      showGoalSelector
+    ));
+
+    getStarted.appendChild(gsCards);
+    welcome.appendChild(getStarted);
+  }
+
+  // ---- Browse label ----
+  const browseLabel = document.createElement('p');
+  browseLabel.className = 'browse-label';
+  browseLabel.textContent = state.activeGoal ? 'Or browse all modules:' : 'Or jump straight to a module:';
+  welcome.appendChild(browseLabel);
 
   // ---- Category filter bar ----
   const filterGroup = document.createElement('div');
@@ -2066,9 +2914,6 @@ function showWelcome() {
   // ---- Initial cards ----
   const { cards, status } = buildModuleCards(welcome);
 
-  welcome.appendChild(h1);
-  welcome.appendChild(p1);
-  welcome.appendChild(p2);
   welcome.appendChild(filterGroup);
   welcome.appendChild(status);
   welcome.appendChild(cards);
@@ -2280,6 +3125,7 @@ function initFeedbackHelp() {
 // ===== Init =====
 function init() {
   loadProgress();
+  loadActiveGoal();
   renderBookmarksSidebar();
   initFontSize();
   checkAndShowResumeDialog();

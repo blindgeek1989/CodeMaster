@@ -4,6 +4,18 @@ All notable changes to CodeMaster are documented here.
 When you publish a GitHub Release, paste the relevant section into the release notes
 so users see "What's new" in the update notification.
 
+## [2.0.0] - 2026-12-11
+
+### Added
+- **Linux & the Command Line** (8 lessons) — filesystem navigation, permissions, processes and systemd services, package management with apt, networking tools, SSH and key-based auth, text processing with grep/sed/awk, and shell scripting with cron jobs. Project: set up a production VPS from scratch.
+- **Tailwind CSS** (8 lessons) — utility-first philosophy, installation and config, flexbox/grid/spacing layout, typography/color/visual style, responsive breakpoints, dark mode with class strategy, accessible components and forms with @apply, and production build optimization. Project: Notes App UI with full dark mode and accessibility.
+- **MongoDB** (8 lessons) — SQL vs NoSQL decision guide, connecting with Mongoose, schemas and models with validation, full CRUD operations, querying with filters/sort/pagination/projection, relationships via embedding and populate(), indexes and performance analysis with explain(), and MongoDB Atlas deployment. Project: Notes API — MongoDB Edition.
+- **Data Structures & Algorithms** (8 lessons) — Big O notation and complexity analysis, arrays and strings, objects/Maps/Sets with frequency counters, stacks and queues, linked lists and binary trees, sorting algorithms (bubble, insertion, merge, quicksort), problem-solving patterns (sliding window, two-pointer, fast/slow pointers), and dynamic programming with memoization. Project: Interview Prep Toolkit.
+- **State Management with React** (8 lessons) — the state problem and when to use each tool, Context API and useReducer, Zustand for client state with persist middleware, TanStack Query (React Query) for server state, mutations and cache invalidation, optimistic updates with rollback, React.memo/useMemo/useCallback for performance, and React DevTools Profiler. Project: Notes App with full state architecture.
+- **Testing with Playwright** (8 lessons) — E2E testing overview and the testing pyramid, installation and first test, locators (getByRole, getByLabel, getByText), user flow tests with global auth setup and storage state, network interception and API testing with the request fixture, accessibility testing with @axe-core/playwright, configuration/reporters/traces/debugging, and GitHub Actions CI/CD integration. Project: Notes App E2E Test Suite.
+- **Two new learning goal milestones** in the Backend / Server-Side App path: "Own Your Server" (after Linux) and "Ship with Confidence" (after Playwright).
+- Curriculum now contains **36 modules** (up from 29), covering the full modern web developer path from beginner HTML to advanced Redis, WebSockets, GraphQL, Docker, MongoDB, Tailwind, DSA, state management, and E2E testing.
+
 ## [1.9.5] - 2026-12-04
 
 ### Added

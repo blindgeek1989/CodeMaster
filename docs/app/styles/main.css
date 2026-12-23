@@ -586,6 +586,14 @@ body {
   line-height: 1.6;
 }
 
+.editor-keyboard-tip {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-bottom: 0.4rem;
+  margin-top: -0.25rem;
+}
+
 .code-editor {
   width: 100%;
   min-height: 200px;

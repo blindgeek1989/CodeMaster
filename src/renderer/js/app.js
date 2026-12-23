@@ -1880,18 +1880,132 @@ function findMissingElements(userCode, solution, starterCode) {
   const solutionTokens = extractSignificantTokens(solution);
   const userTokens = extractSignificantTokens(userCode);
   const starterTokens = extractSignificantTokens(starterCode || '');
-  return [...solutionTokens]
-    .filter(t => !starterTokens.has(t) && !userTokens.has(t))
-    .map(t => t.replace(/^(?:tag|attr|prop|method):/, ''));
+  // Returns raw tokens like 'tag:img', 'attr:alt' — prefix is kept for knowledge lookup
+  return [...solutionTokens].filter(t => !starterTokens.has(t) && !userTokens.has(t));
 }
 
-function buildMistakeGuidance(missing, attemptCount) {
-  const items = missing.slice(0, 3).join(', ');
-  if (attemptCount === 1)
-    return `Not quite. Make sure your code includes: ${items}. Review the instructions and try again.`;
-  if (attemptCount === 2)
-    return `Still missing some elements. Check for: ${items}. Use "Show solution" if you need a hint.`;
-  return 'Keep trying! Use "Show solution" to study the approach, then reset and try again on your own.';
+// Knowledge base: token key → { desc, why, how }
+const TOKEN_KNOWLEDGE = {
+  'tag:html':     { desc: 'an <html> element',     why: 'wraps the entire HTML document and must be the root element', how: 'Start your document with <html lang="en"> and end it with </html>' },
+  'tag:head':     { desc: 'a <head> element',      why: 'holds metadata like the page title and character set',        how: 'Add <head></head> inside <html>, before <body>' },
+  'tag:body':     { desc: 'a <body> element',      why: 'contains all visible page content',                           how: 'Add <body></body> inside <html>, after </head>' },
+  'tag:title':    { desc: 'a <title> element',     why: 'sets the name shown in the browser tab and announced by screen readers on page load', how: 'Add <title>Your Page Title</title> inside <head>' },
+  'tag:h1':       { desc: 'an <h1> heading',       why: 'screen readers use headings for navigation — h1 marks the main topic of the page', how: 'Add <h1>Your heading text</h1> inside <body>' },
+  'tag:h2':       { desc: 'an <h2> heading',       why: 'marks a section heading one level below h1',                  how: 'Add <h2>Section title</h2> for each major section' },
+  'tag:p':        { desc: 'a <p> paragraph',       why: 'wraps a block of regular text in a semantic container',       how: 'Surround your text with <p>your text here</p>' },
+  'tag:a':        { desc: 'an <a> link',           why: 'creates a navigable hyperlink — give it descriptive text so screen reader users know where it goes', how: 'Write <a href="https://example.com">meaningful link text</a>' },
+  'tag:img':      { desc: 'an <img> element',      why: 'embeds an image — it also needs an alt attribute so screen readers can describe it', how: 'Write <img src="image.jpg" alt="describe the image here" />' },
+  'tag:ul':       { desc: 'a <ul> element',        why: 'creates an unordered (bulleted) list',                        how: 'Wrap your items: <ul><li>item one</li><li>item two</li></ul>' },
+  'tag:ol':       { desc: 'an <ol> element',       why: 'creates an ordered (numbered) list',                          how: 'Wrap your items: <ol><li>first</li><li>second</li></ol>' },
+  'tag:li':       { desc: 'a <li> list item',      why: 'every item inside a ul or ol must be an li element',          how: 'Add <li>item text</li> for each item inside your ul or ol' },
+  'tag:form':     { desc: 'a <form> element',      why: 'groups form controls together and handles submission',         how: 'Wrap your inputs: <form action="/submit" method="post"></form>' },
+  'tag:input':    { desc: 'an <input> element',    why: 'creates a text box, checkbox, radio button, or other form field', how: 'Write <input type="text" id="field-name" />' },
+  'tag:label':    { desc: 'a <label> element',     why: 'every input must have a label — without one, screen readers cannot tell users what the field is for', how: 'Add <label for="inputId">Label text</label> and set the for value to match the input\'s id' },
+  'tag:button':   { desc: 'a <button> element',    why: 'creates a keyboard-operable button — always use <button> rather than a styled div or span', how: 'Write <button type="button">Button text</button>' },
+  'tag:textarea': { desc: 'a <textarea> element',  why: 'creates a multi-line text input field',                       how: 'Write <textarea id="field-id" rows="4"></textarea>' },
+  'tag:select':   { desc: 'a <select> element',    why: 'creates a dropdown list of options',                          how: 'Write <select id="field-id"><option value="a">Option A</option></select>' },
+  'tag:nav':      { desc: 'a <nav> element',       why: 'marks navigation links as a landmark — screen readers can jump directly to it', how: 'Wrap your navigation links: <nav aria-label="Main navigation">...</nav>' },
+  'tag:main':     { desc: 'a <main> element',      why: 'marks the main content area as a landmark — screen readers can skip repetitive headers and go straight to it', how: 'Wrap your primary content: <main>...</main>' },
+  'tag:header':   { desc: 'a <header> element',    why: 'marks the page or section header as a landmark',               how: 'Wrap your site header content: <header>...</header>' },
+  'tag:footer':   { desc: 'a <footer> element',    why: 'marks the page or section footer as a landmark',               how: 'Wrap your footer content near the bottom of body: <footer>...</footer>' },
+  'tag:section':  { desc: 'a <section> element',   why: 'groups related content — always give it a heading or aria-label so screen readers can identify it', how: 'Wrap related content: <section><h2>Section title</h2>...</section>' },
+  'tag:table':    { desc: 'a <table> element',      why: 'marks tabular data',                                          how: 'Structure it: <table><thead><tr><th>Col</th></tr></thead><tbody><tr><td>data</td></tr></tbody></table>' },
+  'tag:thead':    { desc: 'a <thead> element',      why: 'groups header rows in a table so screen readers can identify column names', how: 'Add <thead><tr><th scope="col">Column name</th></tr></thead> inside your <table>' },
+  'tag:th':       { desc: 'a <th> table header',   why: 'marks a header cell — add scope="col" or scope="row" so screen readers associate it with the right cells', how: 'Replace <td> with <th scope="col"> for column headers' },
+  'attr:alt':     { desc: 'an alt attribute on img', why: 'without alt, screen readers announce the file name instead of a description — the most common accessibility mistake on the web', how: 'Add alt="a clear description" inside <img>. For decorative images, use alt="" (empty string)' },
+  'attr:href':    { desc: 'an href attribute',      why: 'without href, the <a> tag is not a link and cannot be activated by keyboard or screen reader', how: 'Add href="https://example.com" or href="#section-id" inside your opening <a> tag' },
+  'attr:src':     { desc: 'a src attribute',        why: 'tells the browser where to find the image file',              how: 'Add src="path/to/image.jpg" inside your <img> tag' },
+  'attr:for':     { desc: 'a for attribute on label', why: 'links the label to its input — without it, screen readers cannot associate the label with the field', how: 'Add for="inputId" on the <label> and id="inputId" on the matching <input>' },
+  'attr:id':      { desc: 'an id attribute',        why: 'gives the element a unique identifier — required for labels, skip links, and aria attributes', how: 'Add id="unique-name" to the element. Every id must be unique across the whole page' },
+  'attr:type':    { desc: 'a type attribute on input', why: 'tells the browser and screen reader what kind of field it is — missing type defaults to text, which may be wrong', how: 'Add type="text", type="email", type="password", type="checkbox", or type="submit"' },
+  'attr:lang':    { desc: 'a lang attribute on html', why: 'tells the screen reader which language to use for pronunciation — without it, speech may sound garbled', how: 'Add lang="en" to your opening <html> tag' },
+  'attr:charset': { desc: 'a charset meta tag',     why: 'tells the browser the character encoding — without it, special characters may display as garbled symbols', how: 'Add <meta charset="UTF-8"> as the very first element inside <head>' },
+  'attr:scope':   { desc: 'a scope attribute on th', why: 'tells screen readers which cells the header cell describes',  how: 'Add scope="col" on column headers or scope="row" on row headers' },
+  'prop:color':          { desc: 'the color property',           why: 'sets the text color',                                   how: 'Write color: #333; or color: red; inside your CSS rule' },
+  'prop:background-color': { desc: 'the background-color property', why: 'sets the background color',                         how: 'Write background-color: #ffffff; (white) or background-color: #000; (black)' },
+  'prop:background':     { desc: 'the background property',      why: 'sets the background color or image',                    how: 'Write background: #fff; for colour or background: url("image.jpg") for an image' },
+  'prop:font-size':      { desc: 'the font-size property',       why: 'controls text size — use rem so users who have increased their browser base font size are respected', how: 'Write font-size: 1rem; (1rem equals the user\'s base font size, usually 16px)' },
+  'prop:font-family':    { desc: 'the font-family property',     why: 'sets the typeface — always include a generic fallback in case the first font is unavailable', how: 'Write font-family: "Georgia", serif; or font-family: Arial, sans-serif;' },
+  'prop:font-weight':    { desc: 'the font-weight property',     why: 'controls bold and normal weight',                       how: 'Write font-weight: bold; or use a numeric value like font-weight: 700;' },
+  'prop:margin':         { desc: 'the margin property',          why: 'adds space outside the element\'s border',              how: 'Write margin: 1rem; for all four sides, or margin: top right bottom left;' },
+  'prop:padding':        { desc: 'the padding property',         why: 'adds space inside the element\'s border',               how: 'Write padding: 1rem; for all four sides, or padding: top right bottom left;' },
+  'prop:display':        { desc: 'the display property',         why: 'controls how the element participates in layout',       how: 'Write display: flex; for flexbox, display: grid; for grid, display: none; to hide it' },
+  'prop:flex-direction': { desc: 'the flex-direction property',  why: 'sets whether flex children flow as a row or column',    how: 'Write flex-direction: row; (default, horizontal) or flex-direction: column; (vertical)' },
+  'prop:gap':            { desc: 'the gap property',             why: 'adds equal spacing between flex or grid children without using margins', how: 'Write gap: 1rem; inside a display:flex or display:grid container' },
+  'prop:width':          { desc: 'the width property',           why: 'sets the element\'s width',                             how: 'Write width: 100%; for full width or width: 300px; for a fixed size' },
+  'prop:border':         { desc: 'the border property',          why: 'draws a visible border around the element',             how: 'Write border: 1px solid #ccc; (thickness, style, colour)' },
+  'prop:border-radius':  { desc: 'the border-radius property',   why: 'rounds the element\'s corners',                        how: 'Write border-radius: 8px; for slightly rounded or border-radius: 50%; for a circle' },
+  'prop:position':       { desc: 'the position property',        why: 'takes the element out of normal document flow',         how: 'Write position: relative; on the parent and position: absolute; on the child to position it relative to the parent' },
+  'prop:text-align':     { desc: 'the text-align property',      why: 'aligns inline content horizontally inside the element', how: 'Write text-align: center; or text-align: left;' },
+  'prop:line-height':    { desc: 'the line-height property',     why: 'WCAG recommends at least 1.5 for body text — it improves readability for everyone', how: 'Write line-height: 1.5;' },
+  'prop:max-width':      { desc: 'the max-width property',       why: 'long lines are hard to read — 60–80 characters is the recommended maximum', how: 'Write max-width: 65ch; (ch = width of the "0" character) or max-width: 800px;' },
+  'prop:grid-template-columns': { desc: 'the grid-template-columns property', why: 'defines the number and size of grid columns', how: 'Write grid-template-columns: 1fr 1fr; for two equal columns, or repeat(3, 1fr) for three' },
+  'method:getElementById':   { desc: 'getElementById()',          why: 'finds a single element by its id — the fastest selector for unique elements', how: 'Write const el = document.getElementById("your-id");' },
+  'method:querySelector':    { desc: 'querySelector()',           why: 'finds the first element matching any CSS selector',    how: 'Write const el = document.querySelector(".class-name") or ("#id") or ("tagname")' },
+  'method:querySelectorAll': { desc: 'querySelectorAll()',        why: 'returns ALL elements matching a selector as a NodeList', how: 'Write const items = document.querySelectorAll("li"); then loop with items.forEach(item => { ... })' },
+  'method:addEventListener': { desc: 'addEventListener()',        why: 'runs your function when an event fires (click, keydown, submit…)', how: 'Write element.addEventListener("click", function(event) { /* your code */ });' },
+  'method:textContent':      { desc: 'the textContent property',  why: 'safely reads or sets an element\'s text — unlike innerHTML it cannot inject scripts', how: 'Write element.textContent = "new text"; to set, or const t = element.textContent; to read' },
+  'method:createElement':    { desc: 'createElement()',           why: 'builds a new element in memory before adding it to the page', how: 'Write const p = document.createElement("p"); p.textContent = "text"; parent.appendChild(p);' },
+  'method:appendChild':      { desc: 'appendChild()',             why: 'inserts a child element at the end of a parent element in the DOM', how: 'Write parent.appendChild(newChild); after creating and configuring the child element' },
+  'method:classList':        { desc: 'classList',                 why: 'adds, removes, or toggles CSS classes without replacing all classes at once', how: 'Use element.classList.add("active") or classList.remove("active") or classList.toggle("open")' },
+  'method:preventDefault':   { desc: 'preventDefault()',          why: 'stops the browser\'s default action — for example preventing a form reload on submit', how: 'Call event.preventDefault(); at the start of your event handler function' },
+  'method:push':             { desc: 'push()',                    why: 'adds items to the end of an array in place',          how: 'Write myArray.push(newItem); — the array is modified directly, no need to reassign' },
+  'method:forEach':          { desc: 'forEach()',                 why: 'runs a callback once per array item — cleaner than a for loop when you do not need the index', how: 'Write array.forEach(item => { console.log(item); });' },
+  'method:map':              { desc: 'map()',                     why: 'transforms every item and returns a new array — the original is unchanged', how: 'Write const doubled = numbers.map(n => n * 2);' },
+  'method:filter':           { desc: 'filter()',                  why: 'returns a new array containing only items that pass your test', how: 'Write const adults = people.filter(p => p.age >= 18);' },
+  'method:fetch':            { desc: 'fetch()',                   why: 'makes an HTTP request to an API',                     how: 'Write const response = await fetch("https://api.example.com"); const data = await response.json();' },
+};
+
+function buildDetailedGuidance(missing, attemptCount, hints) {
+  // Exercise-provided hints take priority over token analysis
+  if (hints && hints.length > 0) {
+    const idx = Math.min(attemptCount - 1, hints.length - 1);
+    const text = hints[idx];
+    return { short: text.length > 120 ? text.slice(0, 120) + '…' : text, detail: `Hint ${idx + 1} of ${hints.length}: ${text}` };
+  }
+
+  if (missing.length === 0)
+    return { short: 'Your code includes all the key elements. Well done!', detail: 'Your code includes all the key elements. Well done!' };
+
+  if (attemptCount >= 3)
+    return {
+      short: 'Press "Show solution" to study the approach, then reset and try it yourself.',
+      detail: 'Press "Show solution" to study a working example.\nRead through it carefully, then press Reset and write it from memory.\nSeeing the solution is not cheating — it is part of learning.',
+    };
+
+  const first = missing[0];
+  const info = TOKEN_KNOWLEDGE[first];
+  const otherNames = missing.slice(1, 4).map(t => TOKEN_KNOWLEDGE[t]?.desc || t.replace(/^[^:]+:/, '')).join(', ');
+
+  if (attemptCount === 1) {
+    if (info) {
+      const detail = [
+        `What to fix: Your code is missing ${info.desc}.`,
+        `Why it matters: ${info.why}`,
+        `How to add it: ${info.how}`,
+        otherNames ? `Also check for: ${otherNames}.` : '',
+      ].filter(Boolean).join('\n\n');
+      return { short: `Missing ${info.desc}. ${info.why}`, detail };
+    }
+    const names = missing.slice(0, 3).map(t => t.replace(/^[^:]+:/, '')).join(', ');
+    return {
+      short: `Your code is missing: ${names}. Review the instructions and try again.`,
+      detail: `What to fix: Your code is missing these elements: ${names}.\n\nReview the exercise instructions and the lesson content above for guidance on how to write them.`,
+    };
+  }
+
+  // attemptCount === 2
+  if (info) {
+    return {
+      short: `Still missing ${info.desc}. ${info.how}`,
+      detail: `Still missing ${info.desc}.\n\nReminder — how to add it:\n${info.how}\n\nIf you are still stuck, press "Show solution" to see a working example, then press Reset to try again.`,
+    };
+  }
+  const names = missing.slice(0, 3).map(t => t.replace(/^[^:]+:/, '')).join(', ');
+  return {
+    short: `Still missing: ${names}. Consider "Show solution" for a hint.`,
+    detail: `Still missing: ${names}.\n\nConsider pressing "Show solution" to study the correct approach, then press Reset and write it yourself.`,
+  };
 }
 
 function buildOutputHint(actual, expected, attemptCount) {
@@ -1899,31 +2013,99 @@ function buildOutputHint(actual, expected, attemptCount) {
     const aLines = actual.trim().split('\n');
     const eLines = expected.trim().split('\n');
     if (aLines.length !== eLines.length)
-      return `Your output has ${aLines.length} line(s) but ${eLines.length} are expected. Check for extra or missing output.`;
+      return {
+        short: `Your output has ${aLines.length} line(s), but ${eLines.length} are expected. Check for extra or missing output.`,
+        detail: `What to fix: Your output has ${aLines.length} line(s), but the exercise expects ${eLines.length}.\n\nCheck for extra print statements you did not intend, or missing ones.\n\nYour output:\n${actual}\n\nExpected:\n${expected}`,
+      };
     for (let i = 0; i < eLines.length; i++) {
       if ((aLines[i] || '').trim() !== eLines[i].trim())
-        return `Line ${i + 1} doesn't match. Check the value or format of that line.`;
+        return {
+          short: `Line ${i + 1} does not match. Expected: "${eLines[i].trim()}"`,
+          detail: `What to fix: Line ${i + 1} does not match.\n\nYours:    ${(aLines[i] || '').trim() || '(empty)'}\nExpected: ${eLines[i].trim()}\n\nCheck the value, spelling, and format of that line.`,
+        };
     }
-    return "The output doesn't match. Double-check your logic and try again.";
+    return {
+      short: "The output does not match. Double-check your logic.",
+      detail: `The output does not match the expected result.\n\nYour output:\n${actual}\n\nExpected:\n${expected}\n\nWork through your logic step by step.`,
+    };
   }
   if (attemptCount === 2)
-    return 'Still not matching. Re-read the instructions carefully. Use "Show solution" if you are stuck.';
-  return 'Use "Show solution" to study the approach, then reset and try it yourself.';
+    return {
+      short: 'Still not matching. Re-read the instructions carefully.',
+      detail: 'Still not matching. Re-read the instructions carefully and compare your output to the expected output.\n\nIf you are stuck, press "Show solution" to study the approach.',
+    };
+  return {
+    short: 'Press "Show solution" to study the approach, then reset and try yourself.',
+    detail: 'Press "Show solution" to study a working example.\nRead through it, then press Reset and try to write it from memory.',
+  };
 }
 
 function buildErrorGuidance(errorText, attemptCount) {
   if (attemptCount === 1) {
+    if (/IndentationError/i.test(errorText))
+      return {
+        short: 'Indentation error. Python uses spaces to define blocks — every line in a block must line up.',
+        detail: 'What to fix: IndentationError — Python uses indentation (spaces) to define code blocks.\n\nRules:\n- Use 4 spaces for each level of indentation\n- Never mix tabs and spaces\n- All lines in the same block must have exactly the same indentation\n\nCheck the line number in the error message and look at the lines before it.',
+      };
     if (/SyntaxError/i.test(errorText))
-      return 'You have a syntax error. Check for missing brackets, quotes, or semicolons near the line mentioned.';
+      return {
+        short: 'Syntax error. Check for missing brackets, quotes, colons, or semicolons near the line mentioned.',
+        detail: 'What to fix: SyntaxError — the interpreter cannot parse your code due to a punctuation mistake.\n\nCommon causes:\n- Missing closing bracket, parenthesis, or brace: ), ], }\n- Missing closing quote: " or \'\n- Missing colon after if, else, for, while, def, or class (Python)\n- Missing semicolon (JavaScript)\n\nThe line number in the error message shows where the problem starts.',
+      };
     if (/TypeError/i.test(errorText))
-      return 'You have a type error. Check that you are using the right data type or that variables are defined before use.';
+      return {
+        short: 'Type error. Check you are using the right data type or that variables are defined before use.',
+        detail: 'What to fix: TypeError — an operation was used on the wrong type of value.\n\nCommon causes:\n- Calling something that is not a function\n- Using a string where a number is expected (or the reverse)\n- Accessing a property on undefined or null\n\nCheck the line number and think about the type of each variable involved.',
+      };
     if (/NameError|ReferenceError/i.test(errorText))
-      return 'A variable or function is not defined. Check the spelling and make sure it is declared before use.';
-    return 'Read the error message carefully — the line number tells you where to look.';
+      return {
+        short: 'A variable or function is not defined. Check the spelling and declare it before use.',
+        detail: 'What to fix: NameError / ReferenceError — the code uses a name that does not exist.\n\nCommon causes:\n- Typo in the variable or function name\n- Using a variable before it is declared\n- Forgetting to import a module\n\nCompare the name in the error message with the name in your declaration — they must be identical.',
+      };
+    if (/IndexError/i.test(errorText))
+      return {
+        short: 'Index out of range. You are accessing a position that does not exist in the list.',
+        detail: 'What to fix: IndexError — you accessed an index that is out of range.\n\nRemember: Python lists are zero-indexed. A list with 3 items has valid indices 0, 1, and 2 — not 1, 2, 3.\n\nCheck that your index is always less than len(your_list) before you access it.',
+      };
+    if (/AttributeError/i.test(errorText))
+      return {
+        short: 'Attribute error. That object does not have that property or method.',
+        detail: 'What to fix: AttributeError — you used a property or method that the object does not have.\n\nCommon causes:\n- Typo in the method name\n- Calling a list method on a string, or vice versa\n- The variable is None when you expected an object\n\nCheck the object type and the exact method name.',
+      };
+    if (/ZeroDivisionError/i.test(errorText))
+      return {
+        short: 'Division by zero. Make sure your divisor can never be zero.',
+        detail: 'What to fix: ZeroDivisionError — your code divided a number by zero.\n\nFix: check the denominator before dividing:\n  if denominator != 0:\n      result = numerator / denominator',
+      };
+    if (/syntax error/i.test(errorText))
+      return {
+        short: 'SQL syntax error. Check your keywords, commas, and quotation marks.',
+        detail: 'What to fix: SQL syntax error near the position shown.\n\nCommon causes:\n- Keyword misspelled (SELECT, FROM, WHERE, INSERT, etc.)\n- Missing comma between column names\n- String values not wrapped in single quotes\n- Missing semicolon at the end of the statement\n- Unmatched parenthesis',
+      };
+    if (/no such table/i.test(errorText))
+      return {
+        short: 'Table not found. Check the table name matches exactly.',
+        detail: 'What to fix: The table does not exist.\n\nCheck:\n- The table name is spelled exactly as it appears in the CREATE TABLE statement\n- If your exercise creates the table first, make sure that statement is included\n- Table names are case-sensitive in SQLite',
+      };
+    if (/no such column/i.test(errorText))
+      return {
+        short: 'Column not found. Check the column name matches the table definition.',
+        detail: 'What to fix: The column name does not exist in the table.\n\nCheck:\n- The column is spelled exactly as it appears in the CREATE TABLE or schema\n- You are querying the correct table',
+      };
+    return {
+      short: 'Read the error message — the type and line number tell you where to look.',
+      detail: `Error output:\n${errorText}\n\nRead the error message carefully. It tells you the error type (the first word) and the line number. Start at that line and check the syntax carefully.`,
+    };
   }
   if (attemptCount === 2)
-    return 'Still an error. Try simplifying your code — comment out parts until it runs, then add them back.';
-  return 'Use "Show solution" to compare your code, then reset and try again.';
+    return {
+      short: 'Still an error. Comment out parts of your code to isolate where it breaks.',
+      detail: 'Still an error. Debugging tip: comment out parts of your code with # (Python) or // (JavaScript) until it runs, then uncomment sections one at a time to find the problem.\n\nIf still stuck, press "Show solution" to compare.',
+    };
+  return {
+    short: 'Press "Show solution" to compare your code, then reset and try again.',
+    detail: 'Press "Show solution" to compare your code with a working version. Study the differences, then press Reset and try to write it from memory.',
+  };
 }
 
 // ===== Exercise builder =====
@@ -1981,11 +2163,23 @@ function buildExercise(exercise, lessonTitle, moduleId) {
   section.appendChild(instructionEl);
 
   const edId = `editor-${lessonTitle.replace(/\W+/g, '-')}`;
+  const tipId = `${edId}-tip`;
 
   const lbl = document.createElement('label');
   lbl.setAttribute('for', edId);
   lbl.className = 'sr-only-label';
   section.appendChild(lbl);
+
+  // Visible keyboard shortcut tip — also linked via aria-describedby so screen readers
+  // announce it when the editor receives focus. This tells users how to exit the editor
+  // without getting stuck on Tab-indentation.
+  const editorTip = document.createElement('p');
+  editorTip.id = tipId;
+  editorTip.className = 'editor-keyboard-tip';
+  editorTip.textContent = isExecutable
+    ? 'Tab = indent  •  Ctrl+Enter = run  •  Escape = exit editor'
+    : 'Tab = indent  •  Escape = exit editor and move to action buttons';
+  section.appendChild(editorTip);
 
   const editor = document.createElement('textarea');
   editor.className = 'code-editor';
@@ -1993,6 +2187,7 @@ function buildExercise(exercise, lessonTitle, moduleId) {
   editor.setAttribute('spellcheck', 'false');
   editor.setAttribute('autocorrect', 'off');
   editor.setAttribute('autocapitalize', 'off');
+  editor.setAttribute('aria-describedby', tipId);
 
   editor.addEventListener('keydown', (e) => {
     if (e.key === 'Tab') {
@@ -2001,6 +2196,11 @@ function buildExercise(exercise, lessonTitle, moduleId) {
       const end = editor.selectionEnd;
       editor.value = editor.value.substring(0, s) + '  ' + editor.value.substring(end);
       editor.selectionStart = editor.selectionEnd = s + 2;
+    }
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      runBtn.focus();
+      announce('Exited code editor. Focus is now on the ' + runBtn.textContent.replace(/\s+Ctrl\+Enter/, '').trim() + ' button.');
     }
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
@@ -2101,22 +2301,22 @@ function buildExercise(exercise, lessonTitle, moduleId) {
               markStepPassed(`Output:\n${result.output}\n\n✓ Correct!`, true);
             } else {
               attemptCount++;
-              const hint = buildOutputHint(result.output, step.expectedOutput, attemptCount);
-              output.textContent = `Output:\n${result.output}\n\nExpected:\n${step.expectedOutput}\n\n${hint}`;
+              const guidance = buildOutputHint(result.output, step.expectedOutput, attemptCount);
+              output.textContent = guidance.detail;
               output.classList.add('show', 'error');
               output.classList.remove('success');
-              announce(hint);
+              announce(guidance.short);
             }
           } else {
             markStepPassed(`Output:\n${out}\n\nLooks good! Check the output matches what you expected.`, true);
           }
         } else {
           attemptCount++;
-          const errHint = buildErrorGuidance(result.output, attemptCount);
-          output.textContent = `Error:\n${result.output}\n\n${errHint}`;
+          const guidance = buildErrorGuidance(result.output, attemptCount);
+          output.textContent = guidance.detail;
           output.classList.add('show', 'error');
           output.classList.remove('success');
-          announce(errHint);
+          announce(guidance.short);
         }
       } catch (err) {
         runBtn.disabled = false;
@@ -2129,17 +2329,14 @@ function buildExercise(exercise, lessonTitle, moduleId) {
       if (step.solution) {
         attemptCount++;
         const missing = findMissingElements(code, step.solution, step.starterCode || '');
-        if (missing.length === 0 || attemptCount >= 3) {
-          const msg = missing.length === 0
-            ? 'Your code includes all the key elements. Well done!'
-            : 'Code submitted. Use "Show solution" to compare your approach.';
-          markStepPassed(msg, missing.length === 0);
+        if (missing.length === 0) {
+          markStepPassed('Your code includes all the key elements. Well done!', true);
         } else {
-          const hint = buildMistakeGuidance(missing, attemptCount);
-          output.textContent = hint;
+          const guidance = buildDetailedGuidance(missing, attemptCount, step.hints);
+          output.textContent = guidance.detail;
           output.classList.add('show', 'error');
           output.classList.remove('success');
-          announce(hint);
+          announce(guidance.short);
         }
       } else {
         markStepPassed('Code submitted! Compare your work with the solution to check your understanding.', true);

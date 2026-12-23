@@ -4,6 +4,19 @@ All notable changes to CodeMaster are documented here.
 When you publish a GitHub Release, paste the relevant section into the release notes
 so users see "What's new" in the update notification.
 
+## [2.0.1] - 2026-12-23
+
+### Fixed
+- **Code editor focus trap** — Tab no longer strands screen reader users inside the exercise editor. Pressing Escape now moves focus to the first action button and announces "Exited code editor". A visible keyboard shortcut hint (`Tab = indent  •  Escape = exit editor`) is shown beneath each editor and linked via `aria-describedby` so JAWS and NVDA read it aloud when the editor receives focus.
+
+### Improved
+- **Exercise guidance** — wrong-code feedback is now structured into three plain-language sections: "What to fix", "Why it matters", and "How to add it". A knowledge base of ~60 tokens (HTML tags, attributes, CSS properties, JS methods) provides specific, actionable guidance instead of a bare list of missing names.
+  - Attempt 1: explains the first missing element in full (name, accessibility reason, exact syntax to write).
+  - Attempt 2: repeats the how-to and suggests Show Solution.
+  - Attempt 3+: directs the user to Show Solution without locking them out.
+- **Error guidance for executable modules** (Python, SQL, PowerShell) now detects specific error types — `IndentationError`, `IndexError`, `AttributeError`, `ZeroDivisionError`, SQL `no such table/column` — each with a plain-English explanation and a concrete fix.
+- Exercise steps now support an optional `hints: [...]` array. When provided, those hints are shown in order and take priority over token analysis.
+
 ## [2.0.0] - 2026-12-11
 
 ### Added

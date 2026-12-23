@@ -4,6 +4,12 @@ All notable changes to CodeMaster are documented here.
 When you publish a GitHub Release, paste the relevant section into the release notes
 so users see "What's new" in the update notification.
 
+## [2.0.2] - 2026-12-23
+
+### Fixed
+- **Exercise feedback silent for screen readers** — success messages, "Running your code…", and runtime-not-found errors were never announced. `markStepPassed` now calls `announce()` on every code path and extracts the verdict line from multi-line output so users hear the result immediately (e.g. "✓ Correct!" rather than a wall of output text first).
+- **Wrong-answer guidance announced out of order** — the detailed guidance text was set on the output element while it still had `display:none`, which causes JAWS and NVDA to suppress the `aria-live` update entirely. The fix removes `aria-live` from the output div (which was unreliable) and routes all announcements through the assertive live region via explicit `announce()` calls. The order of operations is also corrected: the element is made visible before its text content is set.
+
 ## [2.0.1] - 2026-12-23
 
 ### Fixed

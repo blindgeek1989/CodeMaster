@@ -2234,7 +2234,9 @@ function buildExercise(exercise, lessonTitle, moduleId) {
   output.className = 'exercise-output';
   output.setAttribute('role', 'region');
   output.setAttribute('aria-label', 'Exercise output');
-  output.setAttribute('aria-live', 'polite');
+  // aria-live is intentionally omitted: the element starts as display:none which
+  // suppresses polite live-region updates in JAWS and NVDA. All announcements are
+  // made explicitly via announce() so screen readers hear every message reliably.
   section.appendChild(output);
 
   // Next step / finish button — hidden until step is passed
@@ -2270,11 +2272,16 @@ function buildExercise(exercise, lessonTitle, moduleId) {
 
   function markStepPassed(message, isSuccess) {
     stepPassed = true;
+    output.classList.add('show');  // show BEFORE setting content so CSS is ready
     output.textContent = message;
-    output.classList.add('show');
     output.classList.toggle('success', isSuccess);
     output.classList.toggle('error', !isSuccess);
     if (isSuccess) nextBtn.removeAttribute('hidden');
+    // Announce to screen readers. For multi-line executable output extract the
+    // verdict line so users hear the result first rather than raw output text.
+    const lines = message.split('\n').map(l => l.trim()).filter(Boolean);
+    const verdict = lines.find(l => /[✓✗]|correct|well done|submitted|looks good|complete/i.test(l)) || lines[0] || message;
+    announce(verdict);
   }
 
   runBtn.addEventListener('click', async () => {
@@ -2284,9 +2291,10 @@ function buildExercise(exercise, lessonTitle, moduleId) {
     if (isExecutable && window.electronAPI) {
       runBtn.disabled = true;
       runBtn.textContent = 'Running…';
-      output.textContent = 'Running your code…';
       output.classList.add('show');
       output.classList.remove('success', 'error');
+      output.textContent = 'Running your code…';
+      announce('Running your code…');
 
       try {
         const result = await window.electronAPI.runCode(code, moduleId, schema);
@@ -2302,9 +2310,9 @@ function buildExercise(exercise, lessonTitle, moduleId) {
             } else {
               attemptCount++;
               const guidance = buildOutputHint(result.output, step.expectedOutput, attemptCount);
-              output.textContent = guidance.detail;
               output.classList.add('show', 'error');
               output.classList.remove('success');
+              output.textContent = guidance.detail;
               announce(guidance.short);
             }
           } else {
@@ -2313,16 +2321,18 @@ function buildExercise(exercise, lessonTitle, moduleId) {
         } else {
           attemptCount++;
           const guidance = buildErrorGuidance(result.output, attemptCount);
-          output.textContent = guidance.detail;
           output.classList.add('show', 'error');
           output.classList.remove('success');
+          output.textContent = guidance.detail;
           announce(guidance.short);
         }
       } catch (err) {
         runBtn.disabled = false;
         runBtn.textContent = 'Run code  Ctrl+Enter';
-        output.textContent = 'Could not run code. Check that the required runtime is installed.';
+        const errMsg = 'Could not run code. Check that the required runtime is installed.';
         output.classList.add('show', 'error');
+        output.textContent = errMsg;
+        announce(errMsg);
       }
     } else {
       const step = steps[currentStep];
@@ -2333,9 +2343,9 @@ function buildExercise(exercise, lessonTitle, moduleId) {
           markStepPassed('Your code includes all the key elements. Well done!', true);
         } else {
           const guidance = buildDetailedGuidance(missing, attemptCount, step.hints);
-          output.textContent = guidance.detail;
           output.classList.add('show', 'error');
           output.classList.remove('success');
+          output.textContent = guidance.detail;
           announce(guidance.short);
         }
       } else {

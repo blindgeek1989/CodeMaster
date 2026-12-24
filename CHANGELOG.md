@@ -4,6 +4,20 @@ All notable changes to CodeMaster are documented here.
 When you publish a GitHub Release, paste the relevant section into the release notes
 so users see "What's new" in the update notification.
 
+## [2.1.0] - 2026-12-23
+
+### Added
+- **21 new modules** — curriculum grows from 36 to 57 modules across all levels:
+  - **Additional languages**: Go (Golang), C# (.NET), Rust, Bash Scripting, PHP
+  - **Python ecosystem**: FastAPI, Django, Pandas & NumPy, Machine Learning with Python
+  - **Frontend frameworks**: Vue.js, Svelte, Progressive Web Apps (PWA)
+  - **Infrastructure & DevOps**: Kubernetes, GitHub Actions, Terraform
+  - **Accessibility**: Accessible UI Components, Web Accessibility Testing
+  - **AI & advanced topics**: LLM & AI Integration, System Design
+  - **Career skills**: Technical Writing, Freelancing as a Developer
+- Each new module contains 6 lessons with quiz questions and coding exercises
+- All modules are searchable and appear in the module sidebar
+
 ## [2.0.2] - 2026-12-23
 
 ### Fixed
